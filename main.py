@@ -159,13 +159,7 @@ def number_command_handler(message: ClassVar[Any]) -> NoReturn:
             )
 
             # Find flag emoji for number
-            flag: str = countryflag.getflag(
-                [
-                    phonenumbers.region_code_for_country_code(
-                        country_code=parsed_number.country_code
-                    )
-                ]
-            )
+            flag: str = countryflag.getflag(phonenumbers.region_code_for_country_code(country_code=parsed_number.country_code))
 
             # Update prompt based on current status
             bot.edit_message_text(
@@ -357,11 +351,11 @@ def new_number_handler(call):
 
             # Find flag emoji for number
             flag: str = countryflag.getflag(
-                [
+                
                     phonenumbers.region_code_for_country_code(
                         country_code=parsed_number.country_code
                     )
-                ]
+                
             )
 
             # Update prompt based on current status
